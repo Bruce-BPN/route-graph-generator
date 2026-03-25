@@ -21,7 +21,7 @@
       {
         "id": "base_bduni",
         "type": "bdd",
-        "configFile": "/run/secrets/db_config",
+        "configFile": "/home/docker/config/bduni_config.json",
         "schema": "public"
       }
     ],
@@ -59,7 +59,7 @@
               "baseId": "base_bduni"
             },
             "conversion": {
-              "file": "/home/docker/sql/bduni_convert.sql"
+              "file": "/home/docker/sql/bdtopo_v3.3.sql"
             }
           },
           "storage": {
@@ -181,6 +181,13 @@
             },
             {
               "id": "intermediates",
+              "values": {
+                "bbox": "-180,-90,180,90",
+                "projection": "EPSG:4326"
+              }
+            },
+            {
+              "id": "exclude_locations",
               "values": {
                 "bbox": "-180,-90,180,90",
                 "projection": "EPSG:4326"

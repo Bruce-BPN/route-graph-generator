@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS {output_schema}.edges (
   nombre_de_voies text,
   insee_commune_gauche text,
   insee_commune_droite text,
-  bande_cyclable text,
+  -- bande_cyclable text,
   itineraire_vert boolean,
   reserve_aux_bus text,
   urbain boolean,
@@ -167,9 +167,9 @@ CREATE TEMP TABLE IF NOT EXISTS bduni_troncon AS
 
       -- Pour l'attribut name
       -- TODO: nom_collaboratif_gauche
-      t.nom_1_gauche as nom_1_gauche,
+      t.nom_collaboratif_gauche as nom_1_gauche,
       -- TODO: nom_collaboratif_droite
-      t.nom_1_droite as nom_1_droite,
+      t.nom_collaboratif_droite as nom_1_droite,
       t.cpx_numero as cpx_numero,
       t.cpx_toponyme_route_nommee as cpx_toponyme,
 
@@ -187,7 +187,7 @@ CREATE TEMP TABLE IF NOT EXISTS bduni_troncon AS
       t.insee_commune_gauche as insee_commune_gauche,
       t.insee_commune_droite as insee_commune_droite,
       -- TODO: remove
-      t.bande_cyclable as bande_cyclable,
+      -- t.bande_cyclable as bande_cyclable,
       t.reserve_aux_bus as reserve_aux_bus,
       t.urbain as urbain,
       t.acces_pieton as acces_pieton,
@@ -270,7 +270,7 @@ INSERT INTO {output_schema}.edges
     nombre_de_voies as nombre_de_voies,
     insee_commune_gauche as insee_commune_gauche,
     insee_commune_droite as insee_commune_droite,
-    bande_cyclable as bande_cyclable,
+    -- bande_cyclable as bande_cyclable,
     itineraire_vert as itineraire_vert,
     reserve_aux_bus as reserve_aux_bus,
     urbain as urbain,

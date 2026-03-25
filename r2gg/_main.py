@@ -494,10 +494,12 @@ def write_road2_config(config, resource, logger, convert_file_paths = True):
     # Récupération de la date d'extraction
     work_dir_config = config['workingSpace']['directory']
     date_file = os.path.join(work_dir_config, "r2gg.date")
-    f = open(date_file, "r")
-    extraction_date = f.read()
-    logger.info("extraction date to add in resource (from "+ date_file +"): " + extraction_date)
-    f.close()
+    # f = open(date_file, "r")
+    # extraction_date = f.read()
+    # logger.info("extraction date to add in resource (from "+ date_file +"): " + extraction_date)
+    # f.close()
+    from datetime import date
+    extraction_date = date.today().strftime("%Y-%m-%d")
 
     # On fait le dossier s'il n'existe pas
     os.makedirs(config["outputs"]["configurations"]["resource"]["storage"]["directory"] or '.', exist_ok=True)
